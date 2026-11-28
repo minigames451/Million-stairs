@@ -45,8 +45,20 @@ input[type=range]{width:100%}
 #crt{position:absolute;left:0;right:0;top:100%;animation:crs 28s linear forwards}#crt p{opacity:.7;margin:20px 0 0}#crt h2{margin:4px 0 0;font-size:30px}
 @keyframes crs{to{transform:translateY(calc(-100% - 45vh))}}
 #crb{position:absolute;left:0;right:0;bottom:0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));background:linear-gradient(#0000,#000 35%);display:flex;flex-direction:column;align-items:center;gap:10px}#crb h2{margin:0}#crb p{margin:0;opacity:.9}
+html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}canvas{touch-action:none}
+body:has(#ph:not(.h)) #clock{display:none}
+#ph{top:calc(150px + env(safe-area-inset-top,0px));height:min(calc(100dvh - 235px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)),590px);animation:pin .22s ease-out;backdrop-filter:blur(6px)}
+@keyframes pin{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.96)}}
+#sb{padding-right:16px}#pb{-webkit-overflow-scrolling:touch}
+#climb{background:linear-gradient(180deg,#ffe27a,#ffc233);border:1px solid #fff8}#fl{letter-spacing:.5px}
+#coin{backdrop-filter:blur(4px)}#sub{backdrop-filter:blur(6px);border:1px solid #fff2;line-height:1.45}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+#sub{animation:sf .4s ease-out;transition:bottom .6s}@keyframes sf{from{opacity:0;transform:translate(-50%,10px)}}
+#lb1,#lb2{position:fixed;left:0;right:0;height:0;background:#000;z-index:5;transition:height .8s ease;pointer-events:none}#lb1{top:0}#lb2{bottom:0}
+body.cin #lb1,body.cin #lb2{height:8vh}body.cin #sub{bottom:calc(8vh + 14px)}body.cin #skip{bottom:calc(8vh + 10px)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at center,#0000 55%,#0007 100%)}
 </style></head><body>
-<canvas id="c"></canvas><div id="fade"></div>
+<canvas id="c"></canvas><div id="fade"></div><div id="lb1"></div><div id="lb2"></div>
 <div id="tl" class="h"><button id="climb" class="b">⬆ 계단 오르기<br><small style="font-weight:500">코인 1개 = 1칸</small></button><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;max-width:230px"><button class="b2" id="c10">⬆×10</button><button class="b2" id="c100">⬆×100</button><button class="b2" id="c1k">⬆×1천</button><button class="b2" id="c10k">⬆×1만</button><button class="b2" id="c100k">⬆×10만</button><button class="b2 h" id="c1m">⬆×100만</button><button class="b2 h" id="c1e">⬆×1억</button><button class="b2 h" id="c100e">⬆×100억</button><button class="b2" id="cmx">⬆최대</button></div><div id="fl">0F</div><div id="best"></div><div id="pg"><i></i></div></div>
 <div id="tr" class="h"><div id="coin">🪙 <span id="cn">0</span></div><button id="pbtn">📱<span id="dot" class="h"></span></button><div id="clock"></div></div>
 <div id="sub" class="h"></div><button id="dbtn" class="b h">🚪 문 열어보기</button><div id="toast" class="h"></div><button id="skip" class="b2 h">건너뛰기 ⏭</button>
@@ -99,7 +111,7 @@ function board(){if(!G.bd||G.h>=G.bt)newBoard();return G.bd.map(JB)}
 const HERR=[['악마 감시관','영혼 장부 좀 옮겨라!',25,'📜 장부 옮기기'],['염라 비서','대왕님 차 좀 대령해라',30,'🛕 차 대령하기'],['불지옥 반장','불씨가 꺼졌다! 어서 지펴라',28,'🔥 불씨 지피기'],['저승사자','명단 하나만 전해다오…',35,'💀 명단 전달'],['지옥 상인','내 물건 좀 날라줘, 수고비 줄게',40,'🛒 물건 나르기'],['도깨비','방망이 닦아줘! 금 나와라 뚝딱?',45,'🔨 방망이 닦기'],['악마 요리사','유황 수프 간 좀 봐줘',32,'🍲 수프 간보기'],['지옥견 주인','케르베로스 밥 좀 줘',27,'🐕 밥 주기']];
 function spawnErr(){if(G.st>0)return;const hl=false,L=ERR;if((!hl&&G.mc>=8)||G.h<G.nx||G.msgs.filter(m=>m.st<2).length>=(hl?3:2))return;const e=L[G.mc%L.length];G.msgs.push({id:++G.mc,who:e[0],t:e[1],w:e[2],a:e[3],st:0,p:0});if(G.msgs.length>12)G.msgs.shift();G.nx=G.h+(hl?.25+Math.random()*.25:.5+Math.random()*.5);toast('💬 '+e[0]+': '+e[1]);sfx(700,.2,'triangle');hud()}
 /* ---------- audio ---------- */
-let AC,bi=0;function au(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+let AC,bi=0;function au(){if(AC){if(AC.state==='suspended')AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 function tone(f,d,ty,v,vol){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(Math.max(.0002,v*vol),n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(n+d)}
 const sfx=(f,d=.09,ty='square',v=.12)=>{if(G.sfx)tone(f,d,ty,v,G.sv)};
 setInterval(()=>{if(G.bgm&&AC)tone([261.6,329.6,392,440,523.3,392,329.6,293.7][bi++%8],1.4,'sine',.3,G.bv*.5)},650);
@@ -125,7 +137,7 @@ function mkChar(){const g=new T.Group(),body=new T.Group();body.position.y=.78;g
  const limb=(w,l,mt,x,y,p)=>{const j=new T.Group();j.position.set(x,y,0);p.add(j);ad(new T.BoxGeometry(w,l,w),mt,0,-l/2,0,j);return j};
  g.userData={body,arms:[limb(.12,.6,sh,-.4,.62,body),limb(.12,.6,sh,.4,.62,body)],legs:[limb(.17,.78,M(0x2b3a55),-.14,.78,g),limb(.17,.78,M(0x2b3a55),.14,.78,g)]};return g}
 const ch=mkChar();S.add(ch);
-function pose(p,a){const u=ch.userData,s=Math.sin(p)*a;u.legs[0].rotation.x=s;u.legs[1].rotation.x=-s;u.arms[0].rotation.x=-s;u.arms[1].rotation.x=picked?u.arms[1].rotation.x+(1-u.arms[1].rotation.x)*.2:s}
+function pose(p,a){const u=ch.userData,s=Math.sin(p)*a;u.body.position.y=.78+(a?Math.abs(Math.sin(p))*.06*a:Math.sin(tm*2)*.012);u.body.rotation.z=Math.sin(p)*.05*a;u.body.rotation.y=Math.sin(p)*.12*a;u.legs[0].rotation.x=s;u.legs[1].rotation.x=-s;u.arms[0].rotation.x=-s;u.arms[1].rotation.x=picked?u.arms[1].rotation.x+(1-u.arms[1].rotation.x)*.2:s}
 const face=(dx,dz,dt=1)=>{let d=Math.atan2(-dx,-dz)-ch.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));ch.rotation.y+=d*(1-Math.exp(-dt*10))};
 /* street (intro) */
 const street=new T.Group();S.add(street);
@@ -133,7 +145,7 @@ const pl=(w,h,c,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),M(c));m.rot
 pl(300,300,0x6f7f6a,0,-.06,-30);pl(7,100,0x3a3d45,0,0,-30);pl(4,100,0xb9b4a8,-5.5,.01,-30);pl(4,100,0xb9b4a8,5.5,.01,-30);
 for(let k=0;k<16;k++)for(const s of[-1,1]){const h=5+(k*7%6)*2;ad(new T.BoxGeometry(5,h,5),M(new T.Color().setHSL((k*.13+(s>0?.4:0))%1,.35,.7)),s*9,h/2,-k*6+6,street)}
 for(let k=0;k<20;k++){ad(new T.BoxGeometry(.15,.02,1.2),M(0xffffff),0,.02,-k*4+4,street);if(k%3==0)for(const s of[-1,1]){ad(new T.CylinderGeometry(.06,.08,3.2,8),M(0x444a55),s*3.9,1.6,-k*4,street);ad(new T.SphereGeometry(.2,10,8),M(0xfff2b0,0xffd966),s*3.9,3.3,-k*4,street)}}
-const hole=ad(new T.CircleGeometry(.5,32),new T.MeshBasicMaterial({color:0x000000}),SX,.03,-8,street);hole.rotation.x=-Math.PI/2;hole.scale.setScalar(.001);
+const hole=ad(new T.CircleGeometry(.5,32),new T.MeshBasicMaterial({color:0x000000}),SX,.03,-8,street);hole.rotation.x=-Math.PI/2;hole.scale.setScalar(.001);const deb=[];for(let i=0;i<16;i++){const m=ad(new T.BoxGeometry(.18+Math.random()*.2,.1,.18+Math.random()*.2),M(0x3a3d45),SX,.1,-8,street);m.visible=false;m.userData={a:Math.random()*6.28,v:1.5+Math.random()*2.5,u:3+Math.random()*3};deb.push(m)}
 /* stair world */
 const world=new T.Group();S.add(world);const wm=M(0xffffff);wm.roughness=.9;const wm2=M(0xe3e9f1),wm10=M(0x9ec5ff),wm100=M(0xffd24a);
 const stepGeo=new T.BoxGeometry(4,1.2,D+.02),steps=[],decor=[];
@@ -193,10 +205,10 @@ function env(){const s=Math.sin((hr()-6)*Math.PI/12),d=mode==='cine'||mode==='ou
  skyU.t.value.set(0x050818).lerp(tmp.set(0x4aa3ff),d);skyU.b.value.set(0x1a2250).lerp(tmp.set(0xcfe9ff),d);S.fog.color.copy(skyU.b.value);
  hemi.intensity=.35+.6*d;sun.intensity=.2+.8*d;stars.material.opacity=1-d;clouds.forEach(c=>c.visible=!G.th||G.th>4);if(G.th){skyU.t.value.set(TH[G.th][0]);skyU.b.value.set(TH[G.th][1]);S.fog.color.copy(skyU.b.value);stars.material.opacity=0;hemi.intensity=G.th>4?1.1:.75;sun.intensity=G.th>4?.8:.5}sky.position.copy(cam.position);stars.position.copy(cam.position);
  clouds.forEach(c=>{const u=c.userData;c.position.set(u.x,((u.a-dF*H)%200+200)%200-60,u.z);c.children.forEach(m=>m.material.opacity=.25+.6*d)})}
-function setCam(p,l,k){cp.lerp(p,k);cl.lerp(l,k);cam.position.copy(cp);cam.lookAt(cl)}
+let shake=0,land=0;function setCam(p,l,k){cp.lerp(p,k);cl.lerp(l,k);cam.position.copy(cp);if(shake>.002){cam.position.x+=(Math.random()-.5)*shake;cam.position.y+=(Math.random()-.5)*shake;shake*=.9}else shake=0;cam.lookAt(cl)}function setFov(f){if(Math.abs(cam.fov-f)>.05){cam.fov=f;cam.updateProjectionMatrix()}}
 const V=(x,y,z)=>new T.Vector3(x,y,z),cl01=(x)=>Math.max(0,Math.min(1,x));
 /* ---------- UI helpers ---------- */
-function say(t,ms=0){const s=$('sub');s.textContent=t;s.classList.toggle('h',!t);clearTimeout(say.t);if(ms)say.t=setTimeout(()=>say(''),ms)}
+function say(t,ms=0){const s=$('sub');s.textContent=t;s.style.animation='none';void s.offsetWidth;s.style.animation='';s.classList.toggle('h',!t);clearTimeout(say.t);if(ms)say.t=setTimeout(()=>say(''),ms)}
 function pop(t){if(document.querySelectorAll('.pp').length>6)return;const e=document.createElement('div');e.className='pp';e.textContent=t;e.style.marginLeft=(Math.random()*80-40)+'px';e.style.color=G.th>4?'#fff3b0':'#ffd24a';e.onanimationend=()=>e.remove();document.body.appendChild(e)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('h');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('h'),2600)}
 function hud(){$('cn').textContent=G.coins.toLocaleString();$('fl').textContent=G.floor.toLocaleString()+'F';$('best').textContent=(G.th?['','🌑 지옥 · ','🔥 불 지옥 · ','💧 물 지옥 · ','☠️ 독 지옥 · ','☁️ 천국 · ','☁️ 일반천국 · ','🍙 김밥천국 · ','💎 고급천국 · ','👑 최고급천국 · '][G.th]:'')+'최고 '+G.max.toLocaleString()+' / '+goal().toLocaleString()+'F';$('climb').querySelector('small').textContent=G.st&&G.st<3?'코인 1~5개 = 1칸 (랜덤)':'코인 1개 = 1칸';$('dot').classList.toggle('h',!(G.pend.some(p=>p.at<=G.h)||G.msgs.some(m=>!m.st)||(G.co&&G.co.ev)));$('pbtn').classList.toggle('h',!G.phone);$('dbtn').classList.toggle('h',mode!=='game'||!!fall||!doorNear());$('pbtn').firstChild.nodeValue=({ph:G.np?'📲':'📱',zf:'📲',pad:'📋',lt:'💻'})[G.dv||'ph'];[['c1m',1e6],['c1e',1e8],['c100e',1e10]].forEach(a=>$(a[0]).classList.toggle('h',goal()<a[1]*10));$('pg').firstChild.style.width=Math.min(100,G.floor/goal()*100)+'%'}
@@ -220,8 +232,8 @@ $('dbtn').onclick=()=>{au();const i=doorNear();if(!i||fall)return;G.dr[i]=1;cons
  else m='📭 텅 빈 방이었다…';
  toast(m);hud();save()};
 function startFall(){fall={t:0,f:G.floor,d:Math.min(3,1.2+Math.log10(G.floor+1)*.4)};G.floor=0;say(G.st?'🕳️ 바닥이 꺼졌다—!! 구멍에 빠진다!!':'으아아아아—!!');for(let i=0;i<8;i++)setTimeout(()=>sfx(700-i*70,.25,'sawtooth',.1),i*180);hud()}
-function endIntro(){mode='game';G.lm=Math.floor(G.h*60);street.visible=false;world.visible=true;$('fade').style.opacity=0;G.phone=1;holdPhone();$('skip').classList.add('h');$('tl').classList.remove('h');$('tr').classList.remove('h');ch.position.set(0,0,0);ch.rotation.set(0,0,0);ch.userData.body.rotation.x=0;dF=0;say(({ph:G.st?'📲 최신형 폰을 얻었다!':'📱 휴대폰을 얻었다! 메신저를 확인해 보자.',zf:'📲 Z플립을 얻었다!',pad:'📋 패드를 얻었다!',lt:'💻 노트북을 얻었다!'})[G.dv||'ph']+(G.st?' 목표: '+goal().toLocaleString()+'층':''),4500);if(!G.nx)G.nx=G.h+.1;hud();save()}
-function begin(cont){au();$('start').classList.add('h');if(cont){try{G=Object.assign(def(),JSON.parse(localStorage.getItem('mstairs')))}catch(e){}dF=G.floor;street.visible=false;world.visible=true;newDev(G.dv||'ph');endIntro();dF=G.floor;say('');if(G.cn==='fin'){mode='end';['tl','tr','ph','dbtn'].forEach(i=>$(i).classList.add('h'));showEnd()}else if(G.cn)startCine(G.cn)}
+function endIntro(){setFov(55);ch.scale.set(1,1,1);mode='game';G.lm=Math.floor(G.h*60);street.visible=false;world.visible=true;$('fade').style.opacity=0;G.phone=1;holdPhone();$('skip').classList.add('h');$('tl').classList.remove('h');$('tr').classList.remove('h');ch.position.set(0,0,0);ch.rotation.set(0,0,0);ch.userData.body.rotation.x=0;dF=0;say(({ph:G.st?'📲 최신형 폰을 얻었다!':'📱 휴대폰을 얻었다! 메신저를 확인해 보자.',zf:'📲 Z플립을 얻었다!',pad:'📋 패드를 얻었다!',lt:'💻 노트북을 얻었다!'})[G.dv||'ph']+(G.st?' 목표: '+goal().toLocaleString()+'층':''),4500);if(!G.nx)G.nx=G.h+.1;hud();save()}
+function begin(cont){au();$('start').classList.add('h');if(cont){try{G=Object.assign(def(),JSON.parse(localStorage.getItem('mstairs')))}catch(e){}dF=G.floor;street.visible=false;world.visible=true;newDev(G.dv||'ph');endIntro();dF=G.floor;say('');if(G.cn==='fin'){mode='end';['tl','tr','ph','dbtn'].forEach(i=>$(i).classList.add('h'));showEnd()}else if(G.cn){if(G.cn==='h2'&&(G.hc.f||G.hc.w||G.hc.p))G.cn='h3';startCine(G.cn)}}
  else{G=def();newDev('ph');['tl','tr','ph','dbtn','win','gsel','fin'].forEach(i=>$(i).classList.add('h'));$('fade').style.opacity=0;ch.rotation.set(0,0,0);ch.userData.arms.forEach(a=>a.rotation.x=0);hv.visible=false;mode='intro';ISc=IS;it=0;ii=-1;street.visible=true;world.visible=false;cam.position.set(SX-3.6,1.8,5.5);cp.copy(cam.position);cl.set(SX,1.2,-1.5);$('skip').classList.remove('h')}}
 const IS=[[0,'평범한 하루, 평범한 길. 주인공은 오늘도 무심코 걷고 있었다…'],[3.6,'…어? 바닥이 이상한데?'],[5,'으아아아아아—!!'],[8.8,'…여긴 어디지?'],[10.5,'끝없이 이어진 계단… 저게 다 100만 개라고?'],[12.5,'발밑에 "0F"라는 표지판이 보인다.'],[15,'어? 바닥에 휴대폰이 떨어져 있네.'],[17.1,'주워서 살펴본다…']];
 /* ---------- stages / cinematics ---------- */
@@ -238,13 +250,13 @@ function startCine(k){G.cn=k;G.th=0;G.floor=0;dF=0;fall=null;mode='cine';C={k,t:
  ch.position.set(0,0,6);ch.rotation.set(0,0,0);ch.userData.body.rotation.x=0;cp.set(2.5,2.2,12);cl.set(0,1.8,0);save()}
 window.pickGate=i=>{if(!C||C.go||(C.k!=='h2'&&C.k!=='h4'))return;au();C.pick=i;C.sel=C.ls.indexOf(i);C.go=1;C.t0=C.t;$('gsel').classList.add('h');say((C.k==='h2'?HN[i]:HV['ngks'[i]][2])+'으로 들어간다…')};
 function openSel(){const g=$('gsel'),hc=G.hc;let h;
- if(C.k==='h2'){const d=['🔥 <b>불 지옥</b><br><small>수익 ×1/10 · 1,000만 층</small>','💧 <b>물 지옥</b><br><small>수익 원래대로 · 1억 층</small>','☠️ <b>독 지옥</b><br><small>수익 ×1/40 · 10억 층</small>'];h='<b style="font-size:15px">어느 지옥으로 들어갈까? <small>(코인 소모 랜덤 1~5)</small></b>'+C.ls.map(i=>`<button class="b2 w" onclick="pickGate(${i})">${d[i]}</button>`).join('')}
+ if(C.k==='h2'){const d=['🔥 <b>불 지옥</b><br><small>수익 ×1/10 · 1,000만 층</small>','💧 <b>물 지옥</b><br><small>수익 원래대로 · 1억 층</small>','☠️ <b>독 지옥</b><br><small>수익 ×1/40 · 10억 층</small>'];h='<b style="font-size:15px">어느 지옥으로 들어갈까? <small>(코인 소모 랜덤 1~5 · 하나만 깨도 천국으로!)</small></b>'+C.ls.map(i=>`<button class="b2 w" onclick="pickGate(${i})">${d[i]}</button>`).join('')}
  else{const d=[['☁️','일반천국','수익 그대로 · 1억 층','불·물·독 지옥 모두 가능',hc.f||hc.w||hc.p],['🍙','김밥천국(?)','수익 ×2 · 6억 층','물·독 지옥 가능',hc.w||hc.p],['💎','고급천국','수익 ×10 · 100억 층','물·독 지옥 가능',hc.w||hc.p],['👑','최고급천국','수익 ×100 · 1조 층','독 지옥 가능',hc.p]];
   h='<b style="font-size:15px">어느 천국으로 들어갈까?</b>'+d.map((a,i)=>`<button class="b2 w"${a[4]?'':' disabled style="opacity:.4"'} onclick="pickGate(${i})">${a[0]} <b>${a[1]}</b><br><small>${a[2]} · [${a[3]}]${a[4]?'':' 🔒'}</small></button>`).join('')}
  g.innerHTML=h;g.classList.remove('h')}
-function cineStep(dt){C.t+=dt;const t=C.t,k=1-Math.exp(-dt*3),U=gv.userData.g,K=C.k,auto=K==='h1'||K==='h3';ip+=dt*9;let wk=0;
+function cineStep(dt){C.t+=dt;const t=C.t,k=1-Math.exp(-dt*3),U=gv.userData.g,K=C.k,auto=K==='h1'||K==='h3';ip+=dt*9;let wk=0;U.forEach((g,j)=>{const m=g.userData.door.children[0].material;m.emissiveIntensity=.65+.35*Math.sin(t*3+j*1.7)});setFov(C.go?55-9*cl01((t-C.t0)/4):55);
  const L={h1:[[0,'구름 위를 걷는 것 같다… 드디어 100만 계단을 모두 올랐다!'],[4.5,'눈앞에 두 개의 문이 보인다.'],[7,'왼쪽은 천국의 문. 하지만 커다란 자물쇠로 굳게 잠겨 있다.'],[10.5,'열 수 있는 건 오른쪽, 지옥의 문뿐…'],[13,'…들어가 보자.']],
- h3:[[0,'세 지옥을 모두 정복했다… 구름 위로 올라왔다.'],[4.5,'다시 앞에 문이 2개 생긴다.'],[7,'이번엔 천국의 문이 활짝 열려 있다!'],[10,'천국으로 들어간다.']],
+ h3:[[0,'지옥을 정복했다… 구름 위로 올라왔다.'],[4.5,'다시 앞에 문이 2개 생긴다.'],[7,'이번엔 천국의 문이 활짝 열려 있다!'],[10,'천국으로 들어간다.']],
  h2:[[0,'지옥을 정복했다… 그런데 눈앞에 다시 문이 나타났다.'],[4.5,'어느 지옥으로 들어갈까?']],
  h4:[[0,'천국을 정복했다… 눈앞에 다시 문이 나타났다.'],[4.5,'앞에 4개의 문이 있다.'],[7,'일반천국, 김밥천국, 고급천국, 최고급천국…'],[9,'어느 천국으로 들어갈까?']]}[K];
  L.forEach((s,i)=>{if(t>=s[0]&&i>C.ii&&!C.go){C.ii=i;say(s[1])}});
@@ -256,16 +268,16 @@ function cineStep(dt){C.t+=dt;const t=C.t,k=1-Math.exp(-dt*3),U=gv.userData.g,K=
   g.userData.door.rotation.y=-1.4*cl01((u-.45)/.4);setCam(V(gx*.5,2.4,ch.position.z+5),V(gx,2.2,-8),k);
   if(t-C.t0>3.2)$('fade').style.opacity=1;if(t-C.t0>5.2)endCine()}
  pose(ip,wk)}
-function endCine(){hv.visible=false;const k=C.k,s=C.pick;C=null;G.cn=0;$('gsel').classList.add('h');if(k==='h1')startHell();else if(k==='h3')startHeaven();else if(k==='h4')startHeaven2(s);else startSub(s)}
+function endCine(){setFov(55);hv.visible=false;const k=C.k,s=C.pick;C=null;G.cn=0;$('gsel').classList.add('h');if(k==='h1')startHell();else if(k==='h3')startHeaven();else if(k==='h4')startHeaven2(s);else startSub(s)}
 function startPick(k,L){G.dv=k;G.floor=0;G.max=0;G.bd=0;dF=0;fall=null;mode='intro';it=8.6;ii=2;ISc=IS.slice(0,3).concat(L.map((x,i)=>[[8.8,10.5,12.5,15,17.1][i],x]));ip=0;street.visible=false;world.visible=true;newDev(k);ch.position.set(0,0,0);ch.rotation.set(0,0,0);ch.userData.body.rotation.x=0;cp.set(2,1,4.5);cl.set(0,10,-25);$('fade').style.opacity=0;$('skip').classList.remove('h');save()}
 function startHell(){G.st=1;G.th=1;G.np=1;G.pt.push('지옥');startPick('ph',['…뜨거운 열기. 이게 지옥인가?','끝없이 이어진 계단… 이번엔 1억 개라고?!','발밑에 0F 표지판이 보인다.','어? 바닥에 최신형 폰이 떨어져 있네.','주워서 살펴본다…'])}
 function startSub(i){G.st=2;G.sh='fwp'[i];G.th=2+i;G.pt.push(HN[i]);startPick('zf',['…'+['뜨거운 열기가 온몸을 감싼다. 불 지옥이다!','물이 발목까지 차오른다. 물 지옥이다!','독한 연기가 자욱하다. 독 지옥이다!'][i],'끝없이 이어진 계단… 이번엔 '+goal().toLocaleString()+'개라고?!','발밑에 0F 표지판이 보인다.','어? 바닥에 접히는 폰, Z플립이 떨어져 있네.','주워서 살펴본다…'])}
 function startHeaven(){G.st=3;G.th=5;G.pt.push('천국');startPick('pad',['구름 위로 눈부신 빛이 가득하다. 여기가 천국!','끝없이 이어진 계단… 이번엔 10억 개라고?!','발밑에 0F 표지판이 보인다.','어? 바닥에 패드가 떨어져 있네.','줍는다…'])}
 function startHeaven2(i){G.st=4;G.sh='ngks'[i];G.th=6+i;G.pt.push(HV[G.sh][2]);startPick('lt',['…'+HV[G.sh][2]+'의 하늘이 펼쳐진다.','끝없이 이어진 계단… 이번엔 '+goal().toLocaleString()+'개라고?!','발밑에 0F 표지판이 보인다.','어? 바닥에 노트북이 떨어져 있네.','주워서 살펴본다…'])}
 function clearStage(){const s=G.st;if(s===0)startCine('h1');else if(s===1)startCine('h2');
- else if(s===2){G.hc[G.sh]=1;const a=G.hc.f&&G.hc.w&&G.hc.p;G.cn=a?'h3':'h2';mode='end';$('wh').textContent='🎉 '+{f:'불',w:'물',p:'독'}[G.sh]+' 지옥 클리어!';$('wp').innerHTML=a?'세 지옥을 모두 정복했어요!<br>이제 천국의 문이 열려요…':'클리어한 지옥: '+['f','w','p'].filter(x=>G.hc[x]).length+' / 3';$('wb').textContent=a?'천국으로 ▶':'다른 지옥에 도전 ▶';$('win').classList.remove('h');save()}
+ else if(s===2){G.hc[G.sh]=1;G.cn='h3';mode='end';$('wh').textContent='🎉 '+{f:'불',w:'물',p:'독'}[G.sh]+' 지옥 클리어!';$('wp').innerHTML='지옥을 정복했어요!<br>이제 천국의 문이 열려요…';$('wb').textContent='천국으로 ▶';$('win').classList.remove('h');save()}
  else if(s===3)startCine('h4');else finishRun()}
-$('wb').onclick=()=>{$('win').classList.add('h');startCine(G.hc.f&&G.hc.w&&G.hc.p?'h3':'h2')};
+$('wb').onclick=()=>{$('win').classList.add('h');startCine('h3')};
 function finishRun(){mode='end';let n=1;try{n=(+localStorage.getItem('mstairs_en')||0)+1;localStorage.setItem('mstairs_en',n)}catch(e){}G.en=n;G.cn='fin';['tl','tr','ph','dbtn'].forEach(i=>$(i).classList.add('h'));save();showEnd()}
 function showEnd(){$('fin').innerHTML=`<h1>🏆 엔딩!</h1><div class="cd" style="text-align:left;max-width:300px">🪜 오른 계단 <b>${Math.floor(G.tf).toLocaleString()}</b>층<br>🪙 번 코인 <b>${Math.floor(G.te).toLocaleString()}</b><br>🧭 통과 코스<br><b>${G.pt.join(' → ')}</b><br>🎬 엔딩 <b>${G.en||1}</b>번째</div><button class="b" id="fb">계속하기 ▶</button>`;$('fb').onclick=outro;$('fin').classList.remove('h')}
 let ot=0,oi=-1;
@@ -278,25 +290,25 @@ function outroStep(dt){ot+=dt;const t=ot,A_=ch.userData.arms,Lg=ch.userData.legs
 function credits(){const c=$('cr');c.innerHTML='<div id="crt"><h1 style="font-size:56px;letter-spacing:4px">Ending</h1><p style="height:28vh"></p><p>협력</p><h2>Claude</h2><p>아이디어</p><h2>김종윤</h2><p>제작</p><h2>Minigames451</h2><p style="height:40vh"></p><h1>Coming Soon</h1></div><div id="crb" class="h"><h2>🎉 축하합니다!</h2><p>모든 지옥과 천국을 정복했어요!<br>플레이해 주셔서 감사합니다.</p><button class="b" id="rb">🔄 다시하기</button></div>';c.classList.remove('h');$('crt').onanimationend=()=>$('crb').classList.remove('h');$('rb').onclick=()=>{c.classList.add('h');try{localStorage.removeItem('mstairs')}catch(e){}begin(0)}}
 function introStep(dt){it+=dt;const t=it;ISc.forEach((s,i)=>{if(t>=s[0]&&i>ii){ii=i;say(s[1])}});
  if(t<8.6){ip+=dt*9;
-  if(t<5){ch.position.set(SX,0,-t*1.6);pose(ip,.7);setCam(V(SX-3.6,1.8,ch.position.z+5.5),V(SX,1.2,ch.position.z-1.5),1-Math.exp(-dt*4))}
-  else{const f=t-5;ch.position.set(SX,-7*f*f,-8);ch.rotation.z=f*2.5;ch.userData.arms.forEach(a=>a.rotation.x=-2.8);ch.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(f*18+i*2)*.5);setCam(V(SX-1.5,ch.position.y+1.2,-5.5),V(SX,ch.position.y,-8),1-Math.exp(-dt*16))}
-  hole.scale.setScalar(Math.max(.001,cl01((t-3.6)/1.2))*3.4);if(t>7.2)$('fade').style.opacity=1;
+  if(t<.5)introStep.r=0;if(t<5){ch.position.set(SX,0,-t*1.6);pose(ip,.7);if(t>3.8){shake=Math.max(shake,.07*cl01((t-3.8)/1.2));ch.userData.arms.forEach((a,i)=>a.rotation.x=Math.sin(t*25+i*3)*.55*cl01((t-4)/1));if(!introStep.r){introStep.r=1;sfx(70,1,'sawtooth',.25)}};setCam(V(SX-3.6,1.8,ch.position.z+5.5),V(SX,1.2,ch.position.z-1.5),1-Math.exp(-dt*4))}
+  else{const f=t-5;ch.position.set(SX,-7*f*f,-8);ch.rotation.z=f*2.5;ch.rotation.x=f*1.6;setFov(55+22*cl01(f/1.6));shake=Math.max(shake,.05);ch.userData.arms.forEach(a=>a.rotation.x=-2.8);ch.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(f*18+i*2)*.5);setCam(V(SX-1.5,ch.position.y+1.2,-5.5),V(SX,ch.position.y,-8),1-Math.exp(-dt*16))}
+  hole.scale.setScalar(Math.max(.001,cl01((t-3.6)/1.2))*3.4);deb.forEach(m=>{const u=m.userData,q=t-4.3;m.visible=q>0&&q<2.2;if(m.visible){m.position.set(SX+Math.cos(u.a)*u.v*q,Math.max(.05,u.u*q-4.5*q*q+.1),-8+Math.sin(u.a)*u.v*q);m.rotation.set(q*6,q*4,0)}});if(t>7.2)$('fade').style.opacity=1;
   return}
- if(street.visible){street.visible=false;world.visible=true;dF=0;ch.position.set(0,0,0);ch.rotation.set(0,0,0);ch.userData.arms.forEach(a=>a.rotation.x=0);$('fade').style.opacity=0;cp.set(2,1,4.5);cl.set(0,10,-25)}
+ if(street.visible){street.visible=false;world.visible=true;dF=0;ch.position.set(0,0,0);ch.rotation.set(0,0,0);ch.userData.arms.forEach(a=>a.rotation.x=0);$('fade').style.opacity=0;cp.set(2,1,4.5);cl.set(0,10,-25);setFov(55);shake=.5;sfx(80,.5,'sawtooth',.3)}
  const tc=t-8.6,k=1-Math.exp(-dt*3);let wk=0;
- if(tc<3)setCam(V(2,1,4.5),V(0,10,-25),k);
+ if(tc<3)setCam(V(2-tc*.25,1+tc*.3,4.5-tc*.15),V(0,10+tc*3,-25),k);
  else if(tc<6){const a=-.6+(tc-3)*.4;setCam(V(Math.sin(a)*7,3,Math.cos(a)*7),V(-2.5,1.8,-.4),k)}
  else setCam(V(3.2,3.2,6.5),V(-.7,.6,1.2),k);
  if(tc>6.5&&tc<8.5){const u=(tc-6.5)/2;ch.position.set(-1.4*u,0,2*u);face(-1.4,2,dt);wk=.7}
  else if(tc>=8.5&&tc<10){const v=(tc-8.5)/1.5;ch.userData.body.rotation.x=-Math.sin(v*Math.PI)*1.0;if(v>.55)holdPhone()}
  else if(tc>=10){const u=cl01((tc-10)/1.8);ch.position.set(-1.4*(1-u),0,2*(1-u));ch.userData.body.rotation.x=0;if(u<1){face(1.4,-2,dt);wk=.7}else face(0,-1,dt)}
- ip+=dt*9;pose(ip,wk);if(tc>=11.8)endIntro()}
+ ip+=dt*9;pose(ip,wk);const sq=Math.max(0,1-tc/.5);ch.scale.set(1+.12*sq,1-.2*sq,1+.12*sq);if(!picked&&tc>=8.5&&tc<10)ch.userData.arms[1].rotation.x=-1.7*Math.sin(Math.min(1,(tc-8.5)/.8)*1.57);if(tc>=11.8)endIntro()}
 function gameStep(dt){let mv=0;
- if(fall){fall.t+=dt;const u=Math.min(1,fall.t/fall.d);if(G.st)$('fade').style.opacity=u>.55&&u<1?1:0;dF=fall.f*(1-u*u);ch.userData.arms.forEach(a=>a.rotation.x=-2.8);ch.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(fall.t*18+i*2)*.5);ch.rotation.z=Math.sin(fall.t*14)*.15;
-  if(u>=1){fall=null;dF=0;ch.rotation.z=0;ch.userData.arms.forEach(a=>a.rotation.x=0);$('fade').style.opacity=0;say(G.st?'🕳️ 구멍에 빠졌다… 처음부터 다시!':'쿵! …다시 0F다. 코인을 벌어야 해.',3500);sfx(90,.4,'sawtooth',.3);save()}
+ if(fall){fall.t+=dt;const u=Math.min(1,fall.t/fall.d);if(G.st)$('fade').style.opacity=u>.55&&u<1?1:0;dF=fall.f*(1-u*u);ch.userData.arms.forEach(a=>a.rotation.x=-2.8);ch.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(fall.t*18+i*2)*.5);ch.rotation.z=Math.sin(fall.t*14)*.15;ch.rotation.x=Math.sin(fall.t*6)*.35;setFov(55+28*u*u);
+  if(u>=1){fall=null;dF=0;ch.rotation.z=0;ch.rotation.x=0;setFov(55);shake=.7;land=.7;ch.userData.arms.forEach(a=>a.rotation.x=0);$('fade').style.opacity=0;say(G.st?'🕳️ 구멍에 빠졌다… 처음부터 다시!':'쿵! …다시 0F다. 코인을 벌어야 해.',3500);sfx(90,.4,'sawtooth',.3);save()}
   setCam(V(5.4+(Math.random()-.5)*.3,3.4+(Math.random()-.5)*.3,7.4),V(0,2.7,-3.8),1);return}
  dF+=(G.floor-dF)*(1-Math.exp(-dt*9));if(Math.abs(G.floor-dF)<.01)dF=G.floor;mv=Math.abs(G.floor-dF)>.12?1:0;
- ip+=dt*16;pose(ip,mv?.8:0);if(!mv&&G.coins<=0&&G.floor>0)startFall();
+ ip+=dt*16;pose(ip,mv?.8:0);ch.position.y=mv?Math.abs(Math.sin(ip*.5))*.1:0;if(land>0){land=Math.max(0,land-dt);const q=Math.sin((1-land/.7)*Math.PI);ch.scale.set(1+.15*q,1-.22*q,1+.15*q)}else ch.scale.set(1,1,1);if(!mv&&G.coins<=0&&G.floor>0)startFall();
  setCam(V(5.4+Math.sin(tm*.2)*.5,3.4,7.4),V(0,2.7,-3.8),1-Math.exp(-dt*5))}
 /* ---------- phone ---------- */
 const blk=j=>{if(G.co)return'회사 근무 중엔 알바 불가';if(G.jobs.some(x=>x.id===j.id))return'근무 중';if(G.pend.some(x=>x.id===j.id))return'면접 대기 중';if(G.jobs.length+G.pend.length>=2)return'알바는 최대 2개';if([...G.jobs,...G.pend].some(x=>JB(x.id).s===j.s))return(j.s==='d'?'낮':'밤')+' 알바가 이미 있어요';return''};
@@ -351,10 +363,12 @@ setInterval(()=>{if(mode==='game'){G.p=0;spawnErr();G.pend.forEach(p=>{if(p.at<=
 setInterval(()=>{if(mode==='game')save()},3000);
 /* ---------- loop ---------- */
 const clk=new T.Clock();
-(function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);tm+=dt;
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);tm+=dt;document.body.classList.toggle('cin',mode==='intro'||mode==='cine'||mode==='outro');
  if(mode!=='title')G.h+=dt/60;payTick();
  if(mode==='title'){world.visible=true;street.visible=false;ch.position.set(0,0,0);pose(0,0);setCam(V(Math.sin(tm*.15)*9,4,Math.cos(tm*.15)*9),V(0,3,-4),1)}
  else if(mode==='intro')introStep(dt);else if(mode==='cine')cineStep(dt);else if(mode==='outro')outroStep(dt);else if(mode==='game'){gameStep(dt);if(Math.floor(tm*2)!==Math.floor((tm-dt)*2))hud()}
  layout();env();fx(dt);R.render(S,cam)})();
 </script>
-<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))</script></body></html>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(AC&&AC.state==='suspended'&&!document.hidden)AC.resume();if(document.hidden&&mode!=='title')try{save()}catch(e){}});
+addEventListener('pagehide',()=>{if(mode!=='title')try{save()}catch(e){}});
+</script></body></html>
