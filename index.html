@@ -1,18 +1,36 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>백만 계단 - 로비</title><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>:root{color-scheme:dark}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 0,#1c2a5a,#050818 70%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
-h1{margin:0 0 8px;font-size:34px;text-align:center}p{margin:0;opacity:.7;font-size:13px}
-.c{width:min(88vw,360px);border-radius:20px;padding:18px;border:1px solid #fff3;background:linear-gradient(145deg,#ffffff24,#ffffff0a);text-align:left;font:inherit;color:#fff;box-shadow:0 8px 24px #0006;transition:transform .12s}.c:active{transform:scale(.97)}
-.c b{font-size:24px;display:block}.c small{display:block;opacity:.8;margin-top:6px;font-size:13px}.l{opacity:.5}
-#t{position:fixed;left:50%;transform:translateX(-50%);bottom:30px;background:#ffd24af0;color:#111;font-weight:800;padding:8px 14px;border-radius:14px}</style></head><body>
-<h1 id="h">🪜 백만 계단</h1><p>로비 · 플레이할 편을 고르세요</p>
-<button class="c" id="a"><b>1 - Million</b><small>🔥 지옥 · ☁️ 천국 · 100만 계단</small></button>
-<button class="c" id="b"><b>2 - Billion</b><small id="s"></small></button><div id="t" style="display:none"></div>
+<style>:root{color-scheme:dark;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box}html{background:#050818}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:opacity .25s ease,transform .25s ease}
+body::before{content:"";position:fixed;inset:-15%;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 0,#2b4592,#0000),radial-gradient(ellipse 55% 40% at 90% 100%,#4a2a6b99,#0000),radial-gradient(ellipse at 50% 0,#1c2a5a,#050818 70%);animation:dr 20s ease-in-out infinite alternate}
+@keyframes dr{to{transform:translate3d(-3%,2%,0) scale(1.05)}}
+body.leave{opacity:0;transform:scale(.98)}
+h1,p,.c{animation:up .75s var(--out) backwards;animation-delay:calc(var(--i,0)*.09s + .05s)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+h1{margin:0 0 4px;font-size:34px;text-align:center}p{margin:0 0 6px;opacity:.7;font-size:13px}
+.c{--a:#ffd24a;position:relative;width:min(88vw,360px);border-radius:20px;padding:18px 44px 18px 22px;border:1px solid #fff3;background:linear-gradient(145deg,#ffffff24,#ffffff0a);text-align:left;font:inherit;color:#fff;box-shadow:0 8px 24px #0006,inset 0 1px 0 #fff2;cursor:pointer;transition:transform .35s var(--spring),border-color .25s}
+#b{--a:#7ad0ff}
+.c::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--a)}
+.c::after{content:"›";position:absolute;right:18px;top:50%;translate:0 -50%;font-size:28px;opacity:.45;transition:transform .35s var(--out),opacity .2s}
+.c:active{transform:scale(.97);transition-duration:.1s}
+@media(hover:hover){.c:hover{transform:translateY(-3px);border-color:var(--a)}.c:hover::after{transform:translateX(4px);opacity:.9}}
+.c:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.c b{font-size:24px;display:block}.c small{display:block;opacity:.8;margin-top:6px;font-size:13px;line-height:1.5}.l{opacity:.55}
+#t{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom,0px));background:#ffd24af0;color:#111;font-weight:800;padding:8px 14px;border-radius:14px;max-width:86vw;text-align:center;opacity:0;transform:translate(-50%,12px) scale(.96);transition:opacity .25s,transform .4s var(--spring);pointer-events:none}
+#t.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}}</style></head><body>
+<h1 id="h" style="--i:0">🪜 백만 계단</h1><p style="--i:1">플레이할 편을 고르세요</p>
+<button class="c" id="a" style="--i:2"><b>1 - Million</b><small>🔥 지옥 · ☁️ 천국 · 100만 계단</small></button>
+<button class="c" id="b" style="--i:3"><b>2 - Billion</b><small id="s"></small></button><div id="t" role="status"></div>
 <script>
 let ok=0,dev=0,st={};try{dev=localStorage.getItem('ms_dev')==='1';ok=dev||+localStorage.getItem('mstairs_en')>0;st=JSON.parse(localStorage.getItem('bstars')||'{}')}catch(e){}
 const n=Object.keys(st).length,$=i=>document.getElementById(i);
-$('s').innerHTML=ok?'🚀 우주 7막 · 10억 계단<br>루트 별 '+'⭐'.repeat(n)+'☆'.repeat(3-n)+(n>=3?' · 🌀 히든 8막 해금':''):'🔒 1편 엔딩을 보면 열려요';$('b').classList.toggle('l',!ok);
-function toast(m){const e=$('t');e.textContent=m;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
-$('a').onclick=()=>location.href='million.html';$('b').onclick=()=>ok?location.href='billion.html':toast('🔒 1편 엔딩을 먼저 보세요!');
+$('s').innerHTML=ok?'🚀 우주 7막 · 10억 계단<br>루트 별 '+'⭐'.repeat(n)+'☆'.repeat(Math.max(0,3-n))+(n>=3?' · 🌀 히든 8막 해금':''):'🔒 1편 엔딩을 보면 열려요';$('b').classList.toggle('l',!ok);
+function toast(m){const e=$('t');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+const go=u=>{document.body.classList.add('leave');setTimeout(()=>location.href=u,220)};
+$('a').onclick=()=>go('million.html');
+$('b').onclick=e=>{if(ok)return go('billion.html');const c=e.currentTarget;c.animate&&c.animate([0,-7,6,-4,2,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:450,easing:'cubic-bezier(.22,1,.36,1)'});toast('🔒 1편 엔딩을 먼저 보세요!')};
+addEventListener('pageshow',()=>document.body.classList.remove('leave'));
 let k=0;$('h').onclick=()=>{if(++k>=5){try{localStorage.setItem('ms_dev','1')}catch(e){}toast('🔧 개발용 해제! 새로고침하세요');k=0}};
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
