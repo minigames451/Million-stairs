@@ -36,6 +36,41 @@ canvas{position:fixed;inset:0;width:100%;height:100%}.h{display:none!important}
 .pp{animation:pu .95s var(--out) forwards}@keyframes pu{0%{transform:translateY(0) scale(.6);opacity:0}14%{transform:translateY(-8px) scale(1.15);opacity:1}100%{transform:translateY(-86px) scale(1);opacity:0}}
 @media(prefers-reduced-motion:reduce){.ov,.ov>*,#ph,#toast,.pp{animation:none!important}.b,.b2,.ap i{transition:none!important}}
 #acd.go{animation:acf 2.6s var(--out) forwards}
+
+/* ===== quality pass ===== */
+:root{--glass:linear-gradient(145deg,#ffffff26,#ffffff0d);--ln:#ffffff2e}
+html,body{height:100dvh;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#coin,#clock{background:var(--glass),#0a1124b8;border:1px solid var(--ln);box-shadow:0 6px 20px #0006,inset 0 1px 0 #ffffff30;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+#coin{border-radius:999px;padding:8px 16px 8px 12px}
+#pbtn{width:56px;height:56px;border-radius:18px;border:1px solid var(--ln);background:linear-gradient(160deg,#3d5496,#1b2440);box-shadow:0 8px 20px #0007,inset 0 1px 0 #fff4}
+#dot{box-shadow:0 0 0 2px #1b2440,0 0 10px #ff4a4a}
+#climb{min-height:64px;border:0;border-radius:20px;box-shadow:0 7px 0 #b8801c,0 14px 24px #0007,inset 0 2px 0 #fff9}
+#climb:active{transform:translateY(6px);box-shadow:0 1px 0 #b8801c,0 6px 12px #0007,inset 0 2px 0 #fff9}
+#fl{font-size:36px;font-weight:900;text-shadow:0 2px 0 #0005,0 6px 18px #0009}
+#pg{height:8px;width:min(52vw,190px);background:#0008;border:1px solid #fff2;box-shadow:inset 0 1px 3px #0009}#pg i{box-shadow:0 0 12px #ffb03a}
+.b2{min-height:36px;border-radius:12px;background:var(--glass),var(--ac)}
+#tl>div[style*=flex-wrap]{flex-wrap:nowrap!important;overflow-x:auto;max-width:min(64vw,270px)!important;scrollbar-width:none;padding-bottom:6px}
+#tl>div[style*=flex-wrap] .b2{flex:none}
+#sub{border-radius:16px;padding:12px 20px;background:#050a18d0;font-weight:600;box-shadow:0 10px 30px #0008}
+.ov{background:radial-gradient(90% 60% at 50% 15%,#2b4592cc,#0000),linear-gradient(#070b1acc,#050818f2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ov h1{font-size:clamp(40px,12vw,64px);color:#fff4d0;text-shadow:0 0 28px #ffb23a88,0 4px 0 #0006}
+.b{min-height:52px;min-width:min(76vw,260px);border-radius:18px;background:var(--glass),var(--ac)}
+#ph{border:7px solid #0b0c10;border-radius:46px;width:min(92vw,360px);background:radial-gradient(120% 80% at 15% 0,#4b6fd0aa,#0000 60%),radial-gradient(100% 70% at 100% 100%,#9a4fd6aa,#0000 60%),linear-gradient(160deg,#1c2c58,#3b1f5e);box-shadow:0 0 0 1px #ffffff2a,0 30px 70px #000c,inset 0 0 0 1px #ffffff1a}
+#ph::before{content:"";position:absolute;top:8px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:14px;background:#000;z-index:5;box-shadow:inset 0 0 0 1px #ffffff14}
+#ph::after{content:"";position:absolute;bottom:7px;left:50%;width:110px;margin-left:-55px;height:5px;border-radius:3px;background:#ffffffb0;pointer-events:none;z-index:5}
+#sb{padding:14px 28px 8px;background:none;font-weight:700;font-size:13px}
+#pb{padding:6px 14px 10px;scrollbar-width:none}#pb::-webkit-scrollbar{display:none}#pb h3{font-size:22px;letter-spacing:-.3px}
+#nav{margin:0 14px 20px;padding:6px;border-radius:24px;background:#ffffff1f;border:1px solid #ffffff26;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#nav button{min-width:56px;min-height:44px;border-radius:16px}#nav button:active{background:#ffffff26}
+.ap i{width:60px;height:60px;border:0;border-radius:18px;box-shadow:0 6px 14px #0006,inset 0 1px 0 #ffffff66,inset 0 -8px 12px #0003}
+.ap{font-weight:600;text-shadow:0 1px 3px #0008}
+.ap:nth-child(8n+1) i{background:linear-gradient(150deg,#7ef0a8,#18a05a)}.ap:nth-child(8n+2) i{background:linear-gradient(150deg,#ffd36a,#f08a1c)}
+.ap:nth-child(8n+3) i{background:linear-gradient(150deg,#8ab8ff,#3a5fe0)}.ap:nth-child(8n+4) i{background:linear-gradient(150deg,#ff9ab8,#e0386a)}
+.ap:nth-child(8n+5) i{background:linear-gradient(150deg,#c9a0ff,#7a45e0)}.ap:nth-child(8n+6) i{background:linear-gradient(150deg,#7fe8e8,#1a9aa8)}
+.ap:nth-child(8n+7) i{background:linear-gradient(150deg,#ffb48a,#e0562a)}.ap:nth-child(8n) i{background:linear-gradient(150deg,#d6e6ff,#6a82b8)}
+.cd{background:#ffffff14;border:1px solid #ffffff22;border-radius:18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(max-height:520px){#ph{top:8px!important;height:calc(100dvh - 16px)!important;width:min(56vw,340px)}#tl{max-width:38vw}}
+@media(max-width:380px){#fl{font-size:30px}#coin{font-size:17px}}
 </style></head><body><canvas id="c"></canvas>
 <div id="tl" class="h"><button id="climb" class="b">⬆ 오르기<br><small>🪙1 · 산소</small></button><div id="zi"></div><div id="fl">0F</div><div id="pg"><i></i></div></div>
 <div id="tr" class="h"><div id="coin">🪙 <span id="cn">0</span> <small id="rp"></small></div><div id="oxb">🫁<div><i id="ox"></i></div></div><button id="pbtn">📱<small id="bt"></small></button></div>
@@ -56,12 +91,12 @@ let MB,SB,LP,NB;
 function au(){if(AC){AC.state==='suspended'&&AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();const mg=AC.createGain(),cp=AC.createDynamicsCompressor();mg.gain.value=.8;mg.connect(cp);cp.connect(AC.destination);SB=AC.createGain();SB.connect(mg);LP=AC.createBiquadFilter();LP.frequency.value=9000;LP.connect(mg);MB=AC.createGain();MB.gain.value=vol*.8;MB.connect(LP);NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;setInterval(sched,25)}catch(e){}}
 function sfx(f,d=.08,ty='square',v=.1){if(!AC||mute)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(SB||AC.destination);o.start();o.stop(n+d)}
 /* ---- three ---- */
-const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const R=new T.WebGLRenderer({canvas:$('c'),antialias:true});R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.setPixelRatio(Math.min(devicePixelRatio,2));
 const S=new T.Scene(),cam=new T.PerspectiveCamera(55,1,.1,600);S.fog=new T.Fog(0x050818,40,220);
 function rs(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',rs);rs();
 S.add(new T.HemisphereLight(0xffffff,0x334466,.85));const sun=new T.DirectionalLight(0xffffff,1.1);sun.position.set(6,20,10);S.add(sun);
 const skyU={t:{value:new T.Color(0x050818)},b:{value:new T.Color(0x050818)}};
-const sky=new T.Mesh(new T.SphereGeometry(300,16,12),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 t,b;varying float h;void main(){gl_FragColor=vec4(mix(b,t,clamp(h*1.5+.1,0.,1.)),1.);}'}));sky.renderOrder=-1;S.add(sky);
+const sky=new T.Mesh(new T.SphereGeometry(300,16,12),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:skyU,vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 t,b;varying float h;void main(){float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(mix(b,t,smoothstep(-.08,.9,h))+(n-.5)/255.,1.);}'}));sky.renderOrder=-1;S.add(sky);
 const pa=new Float32Array(2400);for(let i=0;i<800;i++){const a=Math.random()*6.28,b=Math.acos(Math.random()*2-1);pa.set([280*Math.sin(b)*Math.cos(a),280*Math.cos(b),280*Math.sin(b)*Math.sin(a)],i*3)}
 const sg=new T.BufferGeometry();sg.setAttribute('position',new T.BufferAttribute(pa,3));const pts=new T.Points(sg,new T.PointsMaterial({size:2,sizeAttenuation:false,fog:false,depthWrite:false}));S.add(pts);
 const planet=new T.Mesh(new T.SphereGeometry(30,32,24),new T.MeshStandardMaterial({color:0x2f7fd8,roughness:.8,fog:false}));planet.position.set(-75,22,-130);S.add(planet);
@@ -242,15 +277,15 @@ function intro(done,ck){au();
  const SF=[
  {e:'night',g:['rc','as'],s:[10,40,20,0,20,0],i:()=>{$q('r').innerHTML='<div style="font-size:26px;color:#ffd24a">지난 이야기</div>'+RC.map(l=>'<div>'+l+'</div>').join('')},u:(ts)=>{const a=ts*.35,y=4+ts*6,fa=tN<5?Math.min(1,tN/.8):Math.max(0,1-(tN-5)/1.5);cam3(Math.cos(a)*15,y,Math.sin(a)*15,0,y+3,0,58);const f=ts-4.4;AO.ch.visible=f>0;if(f>0){AO.ch.position.set(Math.cos(a+.5)*9.5,y+8-f*9,Math.sin(a+.5)*9.5);AO.ch.rotation.set(ts*3,0,ts*2)}[...$q('r').children].forEach((el,i)=>{const o=i?cl((tN-.8-(i-1)*.7)/.5,0,1):1;el.style.opacity=o*fa;el.style.transform='translateY('+(1-o)*14+'px)'})}},
  {e:'day',g:['rd'],s:[30,60,20,0,0,-20],c:()=>'평범한 화면…|갑자기 눈을 떠보니',u:ts=>{const r=G.rd.userData;r.dm.position.z=r.po.position.z=(ts*10)%8;cam3(Math.sin(ts*.5)*.6,1.6,12,0,2.4,-40,60);const o=cl((ts-.8)/2,0,1)*(ts>2.1&&ts<2.3?.3:1),h=(7+43*(1-o))+'vh';$q('b1').style.height=$q('b2').style.height=h}},
- {e:'night',g:['pad','ship','as'],s:[-20,40,30,0,0,0],c:ts=>ts<3?'우주선 앞이었다.|나는 우주복을 입고 있고…':'우주선을… 타야겠지?',u:ts=>{G.ship.position.set(0,.66,0);AO.ch.position.set(-6,0,9);AO.ch.rotation.y=Math.atan2(-6,9);walk(AO,0,0);AO.ch.userData.mark.visible=ts>3;cam3(-2+ts*.4,3.4,24-ts*1.1,0,5.5,0,50)}},
- {e:'night',g:['pad','ship','as','sm'],s:[-20,40,30,0,0,0],c:()=>'나는 타고 간다.',u:(ts)=>{const sh=G.ship,lf=ts>3.5?Math.pow(ts-3.5,2)*3:0,f=ts>2.5?Math.min(1,ts-2.5):0;AO.ch.visible=ts<2.5;if(ts<2.5){const k=ts/2.5;AO.ch.position.set(-6+4.4*k,0,9-7.2*k);AO.ch.rotation.y=Math.atan2(-4.4,7.2);walk(AO,ts*10,.9)}
-  sh.position.set(ts>2.5&&ts<3.5?(Math.random()-.5)*.1:0,.66+lf,0);sh.userData.fl.visible=f>0;sh.userData.fl.scale.set(1,f*(1+Math.random()*.25),1);if(ts>2.5&&!FL.b){FL.b=1;sfx(60,1.5,'sawtooth',.15)}
-  if(ts>2.5&&lf<14)for(let i=0;i<2;i++)puff((Math.random()-.5)*3,.8,(Math.random()-.5)*3,(Math.random()-.5)*12,1+Math.random()*2,(Math.random()-.5)*12);cam3(16,4+lf*.3,22,0,6+lf*.8,0,50+Math.min(10,lf*.2));if(ts>2.5&&ts<5){ic.position.x+=nz(2,.25);ic.position.y+=nz(7,.2)}}},
+ {e:'night',g:['pad','ship','as'],s:[-20,40,30,0,0,0],c:ts=>ts<3?'우주선 앞이었다.|나는 우주복을 입고 있고…':'우주선을… 타야겠지?',u:ts=>{G.ship.position.set(0,1.36,0);AO.ch.position.set(-6,0,9);AO.ch.rotation.y=Math.atan2(-6,9);walk(AO,0,0);AO.ch.userData.mark.visible=ts>3;cam3(-2+ts*.4,3.4,24-ts*1.1,0,5.5,0,50)}},
+ {e:'night',g:['pad','ship','as','sm'],s:[-20,40,30,0,0,0],c:()=>'나는 타고 간다.',u:(ts)=>{const sh=G.ship,lf=ts>3.5?Math.pow(ts-3.5,2)*3:0,f=ts>2.5?Math.min(1,ts-2.5):0;AO.ch.visible=ts<2.5;if(ts<2.5){const k=ts/2.5;AO.ch.position.set(-6+4.4*k,Math.hypot(-6+4.4*k,9-7.2*k)<10?.7:0,9-7.2*k);AO.ch.rotation.y=Math.atan2(-4.4,7.2);walk(AO,ts*10,.9)}
+  sh.position.set(ts>2.5&&ts<3.5?(Math.random()-.5)*.1:0,1.36+lf,0);sh.userData.fl.visible=f>0;sh.userData.fl.scale.set(1,f*(1+Math.random()*.25),1);if(ts>2.5&&!FL.b){FL.b=1;sfx(60,1.5,'sawtooth',.15)}
+  if(ts>2.5&&lf<14)for(let i=0;i<2;i++)puff((Math.random()-.5)*3,1.1,(Math.random()-.5)*3,(Math.random()-.5)*12,1+Math.random()*2,(Math.random()-.5)*12);cam3(16,4+lf*.3,22,0,6+lf*.8,0,50+Math.min(10,lf*.2));if(ts>2.5&&ts<5){ic.position.x+=nz(2,.25);ic.position.y+=nz(7,.2)}}},
  {e:'space',g:['sp','ship'],s:[60,30,40,0,0,0],c:ts=>ts<3.2?'우주를 가르며 날아간다…':'갑자기 연료가 끊기더니|중간에 멈췄다…',u:(ts,dt)=>{const sh=G.ship,w=G.sp.userData,v=ts<4.2?1:Math.max(0,1-(ts-4.2)*.45),fu=Math.max(0,1-ts/4.2);sh.rotation.set(-Math.PI/2,0,ts>4.2?(ts-4.2)*.15:0);sh.position.set(0,0,0);sh.userData.fl.visible=ts<4.2;sh.userData.fl.scale.set(1,ts<3.2?1:Math.random()*.9,1);
   FL.o=(FL.o||0)+v*dt*120;const L=.4+v*14;for(let i=0;i<w.base.length;i++){const b=w.base[i],z=-240+(((b[2]+FL.o)%240)+240)%240;w.pos.set([b[0],b[1],z,b[0],b[1],z+L],i*6)}w.ge.attributes.position.needsUpdate=true;if(ts>3.2&&!FL.c){FL.c=1;sfx(90,.4,'sawtooth',.2)}
   $q('f').style.opacity=1;$q('g').style.width=fu*100+'%';$q('g').style.background=fu<.25?'#ff5a5a':'#6affd8';const a=.7+ts*.12;cam3(Math.sin(a)*13,2.5+Math.sin(ts*.7),Math.cos(a)*13,0,0,-3,58);if(ts>3.2&&ts<4.2){ic.position.x+=nz(4,.2);ic.position.y+=nz(9,.2)}}},
- {e:'space',g:['sp','ship','as','ph'],s:[60,30,40,0,0,0],c:ts=>ts<3.7?'그러다가 어떤 외계기술이 포함된|휴대폰을 주웠다.':'어? 이건 뭐지…',u:ts=>{const sh=G.ship,ph=G.ph,k=ease(ts/3.7);G.sp.userData.ln.visible=false;sh.position.set(-16,3,-8);sh.rotation.set(ts*.12,ts*.07,.9);AO.ch.position.set(0,Math.sin(ts*1.3)*.4,0);AO.ch.rotation.set(0,.5+Math.sin(ts*.5)*.2,0);walk(AO,0,0);AO.arms[1].rotation.x=ts>3?-.5:.2;
-  ph.position.set(34+(1.9-34)*k,5+(.5-5)*k+Math.sin(ts*2)*.3*(1-k),-6+(-.7+6)*k);ph.rotation.set(ts*.8*(1-k),ts*1.1*(1-k),.3);ph.userData.gl.scale.setScalar(6+Math.sin(ts*4)*1.2+(ts>5.2?(ts-5.2)*6:0));cam3(3+Math.sin(ts*.3)*1.5,.8,10-ts*.45,0,.3,0,50)}}];
+ {e:'space',g:['sp','ship','as','ph'],s:[60,30,40,0,0,0],c:ts=>ts<3.7?'그러다가 어떤 외계기술이 포함된|휴대폰을 주웠다.':'어? 이건 뭐지…',u:ts=>{const sh=G.ship,ph=G.ph,k=ease(ts/3.7);G.sp.userData.ln.visible=false;sh.position.set(-16,3,-8);sh.rotation.set(ts*.12,ts*.07,.9);AO.ch.position.set(0,Math.sin(ts*1.3)*.4,0);AO.ch.rotation.set(0,Math.PI+Math.sin(ts*.5)*.25,0);walk(AO,0,0);AO.arms[1].rotation.x=ts>3?.9:.2;
+  ph.position.set(-34+(-1.6+34)*k,5+(.6-5)*k+Math.sin(ts*2)*.3*(1-k),-6+(1.2+6)*k);ph.rotation.set(ts*.8*(1-k),ts*1.1*(1-k),.3);ph.userData.gl.scale.setScalar(6+Math.sin(ts*4)*1.2+(ts>5.2?(ts-5.2)*6:0));cam3(3+Math.sin(ts*.3)*1.5,.8,10-ts*.45,0,.3,0,50)}}];
  const SC=ck?SK:SF;
  const show=i=>{cur=i;FL={};const S0=SC[i];Object.keys(G).forEach(k=>G[k].visible=false);S0.g.forEach(k=>{if(!G[k]){G[k]=B[k]();IS.add(G[k])}G[k].visible=true});env(...E[S0.e]);sun.position.set(S0.s[0],S0.s[1],S0.s[2]);sun.target.position.set(S0.s[3],S0.s[4],S0.s[5]);sun.target.updateMatrixWorld();$q('r').innerHTML='';$q('f').style.opacity=0;$q('b1').style.height=$q('b2').style.height='7vh';
   if(AO){AO.ch.rotation.set(0,0,0);AO.ch.visible=true;AO.ch.userData.mark.visible=false;AO.arms[1].rotation.x=0}if(G.ship){G.ship.rotation.set(0,0,0);G.ship.position.set(0,.66,0);G.ship.userData.fl.visible=false}cT=null;if(S0.i)S0.i()};
