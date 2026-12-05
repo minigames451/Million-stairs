@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>백만 계단</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>백만 계단</title><meta name="description" content="백만 계단 · 1편 Million">
 <meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="백만 계단"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{color-scheme:dark;--ac:#ffd24a}
@@ -118,7 +118,7 @@ html,body{height:100dvh;-webkit-touch-callout:none;-webkit-text-size-adjust:100%
 <div id="win" class="ov h"><h1 id="wh">🎉 클리어!</h1><p id="wp"></p><button class="b" id="wb">다른 지옥에 도전 ▶</button></div>
 <div id="gsel" class="h"><b style="font-size:15px">어느 지옥으로 들어갈까? <small>(오를 때 코인 소모는 모두 랜덤 1~10)</small></b><button class="b2 w" onclick="pickGate(0)">🔥 <b>불 지옥</b><br><small>수익 ×1/10 · 1,000만 층<br>클리어 시 일반 천국 입장 가능</small></button><button class="b2 w" onclick="pickGate(1)">💧 <b>물 지옥</b><br><small>수익 원래대로 · 1억 층<br>클리어 시 일부 천국 입장 가능</small></button><button class="b2 w" onclick="pickGate(2)">☠️ <b>독 지옥</b><br><small>수익 ×1/40 · 10억 층<br>클리어 시 모든 천국 입장 가능</small></button></div>
 <div id="fin" class="ov h"></div><div id="cr" class="h"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>addEventListener('error',e=>{if(!window.THREE&&e.target&&e.target.src&&!document.getElementById('terr'))document.documentElement.insertAdjacentHTML('beforeend','<div id="terr" style="position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#050818;color:#fff;text-align:center;padding:24px;font:16px/1.6 system-ui">3D 엔진을 불러오지 못했어요.<br>인터넷 연결을 확인하고 새로고침해 주세요.</div>')},true)</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,$=id=>document.getElementById(id),H=.25,D=.5,N=110,SX=5.5;
 const fmt=n=>{n=Math.floor(n);for(const[v,t]of[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']])if(n>=v){const x=n/v;return +(x>=100?Math.floor(x):x.toFixed(x>=10?1:2))+t}return n},_tl=Number.prototype.toLocaleString;
@@ -443,4 +443,4 @@ const clk=new T.Clock();
 </script>
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(AC&&AC.state==='suspended'&&!document.hidden)AC.resume();if(document.hidden&&mode!=='title')try{save()}catch(e){}});
 addEventListener('pagehide',()=>{if(mode!=='title')try{save()}catch(e){}});
-</script></body></html>
+</script><script>addEventListener("contextmenu",e=>e.preventDefault())</script></body></html>

@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>백만 계단 - 로비</title><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>백만 계단 - 로비</title><meta name="description" content="백만 계단 시리즈 · Million · Billion · Trillion"><meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{color-scheme:dark;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box}html{background:#050818}
-body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;transition:opacity .25s ease,transform .25s ease}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow-x:hidden;overflow-y:auto;transition:opacity .25s ease,transform .25s ease}
 body::before{content:"";position:fixed;inset:-15%;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 0,#2b4592,#0000),radial-gradient(ellipse 55% 40% at 90% 100%,#4a2a6b99,#0000),radial-gradient(ellipse at 50% 0,#1c2a5a,#050818 70%);animation:dr 20s ease-in-out infinite alternate}
 @keyframes dr{to{transform:translate3d(-3%,2%,0) scale(1.05)}}
 body.leave{opacity:0;transform:scale(.98)}
@@ -9,7 +9,7 @@ h1,p,.c{animation:up .75s var(--out) backwards;animation-delay:calc(var(--i,0)*.
 @keyframes up{from{opacity:0;transform:translateY(18px)}}
 h1{margin:0 0 4px;font-size:34px;text-align:center}p{margin:0 0 6px;opacity:.7;font-size:13px}
 .c{--a:#ffd24a;position:relative;width:min(88vw,360px);border-radius:20px;padding:18px 44px 18px 22px;border:1px solid #fff3;background:linear-gradient(145deg,#ffffff24,#ffffff0a);text-align:left;font:inherit;color:#fff;box-shadow:0 8px 24px #0006,inset 0 1px 0 #fff2;cursor:pointer;transition:transform .35s var(--spring),border-color .25s}
-#b{--a:#7ad0ff}
+#b{--a:#7ad0ff}#tr3{--a:#c89aff}
 .c::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--a)}
 .c::after{content:"›";position:absolute;right:18px;top:50%;translate:0 -50%;font-size:28px;opacity:.45;transition:transform .35s var(--out),opacity .2s}
 .c:active{transform:scale(.97);transition-duration:.1s}
@@ -21,11 +21,15 @@ h1{margin:0 0 4px;font-size:34px;text-align:center}p{margin:0 0 6px;opacity:.7;f
 @media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}}.c{border-radius:24px;padding:20px 48px 20px 24px;backdrop-filter:blur(14px);box-shadow:0 14px 34px #0008,inset 0 1px 0 #fff3}.c b{font-size:26px}h1{font-size:clamp(34px,10vw,48px);text-shadow:0 0 30px #7aa8ff88}</style></head><body>
 <h1 id="h" style="--i:0">🪜 백만 계단</h1><p style="--i:1">플레이할 편을 고르세요</p>
 <button class="c" id="a" style="--i:2"><b>1 - Million</b><small>🔥 지옥 · ☁️ 천국 · 100만 계단</small></button>
-<button class="c" id="b" style="--i:3"><b>2 - Billion</b><small id="s"></small></button><div id="t" role="status"></div>
+<button class="c" id="b" style="--i:3"><b>2 - Billion</b><small id="s"></small></button><button class="c" id="tr3" style="--i:4"><b>3 - Trillion</b><small id="s3"></small></button><div id="t" role="status"></div>
 <script>
 let ok=0,dev=0,st={};try{dev=localStorage.getItem('ms_dev')==='1';ok=dev||+localStorage.getItem('mstairs_en')>0;st=JSON.parse(localStorage.getItem('bstars')||'{}')}catch(e){}
 const n=Object.keys(st).length,$=i=>document.getElementById(i);
 $('s').innerHTML=ok?'🚀 우주 7막 · 10억 계단<br>루트 별 '+'⭐'.repeat(n)+'☆'.repeat(Math.max(0,3-n))+(n>=3?' · 🌀 히든 8막 해금':''):'🔒 1편 엔딩을 보면 열려요';$('b').classList.toggle('l',!ok);
+let ok3=dev||n>0,bd=0;try{ok3=ok3||localStorage.getItem('btr')==='1';bd=+localStorage.getItem('tdepth')||0}catch(e){}
+const fm=v=>v<1e7?v.toLocaleString():v<1e8?Math.floor(v/1e4)+'만':v<1e12?+(v/1e8).toFixed(1)+'억':'1조';
+$('s3').innerHTML=ok3?'⛏️ 아래로 · 지하 1조 층<br>'+(bd?'🕳️ 현재 지하 '+fm(bd)+'층'+(bd>=1e12?' · 🌞 완주':''):'집 밑 땅굴에서 시작'):'🔒 2편 엔딩을 보면 열려요';$('tr3').classList.toggle('l',!ok3);
+$('tr3').onclick=e=>{if(ok3)return go('trillion.html');const c=e.currentTarget;c.animate&&c.animate([0,-7,6,-4,2,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:450,easing:'cubic-bezier(.22,1,.36,1)'});toast('🔒 2편 엔딩을 먼저 보세요!')};
 function toast(m){const e=$('t');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 const go=u=>{document.body.classList.add('leave');setTimeout(()=>location.href=u,220)};
 $('a').onclick=()=>go('million.html');
